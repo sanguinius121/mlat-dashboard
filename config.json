@@ -1,0 +1,10 @@
+{
+  "mode": "local",
+  "refresh_interval_seconds": 3,
+  "paths": {
+    "positions_csv": "D:/CV2025/MLAT/mlat-server/mlat-server/sample_positions.csv",
+    "sync_json": "D:/CV2025/MLAT/mlat-server/mlat-server/sample_sync.json",
+    "clients_json": "D:/CV2025/MLAT/mlat-server/mlat-server/sample_clients.json",
+    "aircraft_json": "D:/CV2025/MLAT/mlat-server/mlat-server/sample_aircraft.json"
+  }
+}

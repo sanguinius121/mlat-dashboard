@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng điều khiển MLAT</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Bảng điều khiển MLAT</h1>
+      <p>Giám sát trạng thái trạm thu và kết quả tính toán vị trí máy bay.</p>
+    </div>
+    <div class="status-row">
+      <div class="status-pill"><strong>Thời gian cập nhật:</strong> <span id="statusUpdate">-</span></div>
+      <div class="status-pill"><strong>Chu kỳ làm mới:</strong> <span id="statusInterval">3 giây</span></div>
+      <div class="status-pill"><strong>Trạng thái dữ liệu:</strong> <span id="dataStatus">Đang khởi tạo...</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Trạng thái đọc file</h2>
+      <p>Đọc file thành công</p>
+    </section>
+
+    <section class="card">
+      <h2>Trạng thái trạm thu</h2>
+      <div class="table-toolbar">
+        <span id="stationCount">0 trạm</span>
+      </div>
+      <div class="table-wrapper">
+        <table id="stationTable">
+          <thead>
+            <tr>
+              <th>Tên trạm / ID</th>
+              <th>Trạng thái</th>
+              <th>Thời gian cuối</th>
+              <th>Sync interest</th>
+              <th>MLAT interest</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Danh sách máy bay</h2>
+      <div class="table-toolbar">
+        <input id="aircraftSearch" type="text" placeholder="Tìm kiếm ICAO hoặc callsign" />
+        <span id="aircraftCount">0 máy bay</span>
+      </div>
+      <div class="table-wrapper">
+        <table id="aircraftTable">
+          <thead>
+            <tr>
+              <th>Mã ICAO</th>
+              <th>Thời gian cuối</th>
+              <th>Callsign</th>
+              <th>Squawk</th>
+              <th>Vĩ độ cuối</th>
+              <th>Kinh độ cuối</th>
+              <th>Độ cao cuối</th>
+              <th>Sai số vị trí (m)</th>
+              <th>Số điểm</th>
+              <th>Các trạm tham gia</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card detail-card">
+      <h2>Chi tiết máy bay</h2>
+      <div id="aircraftDetailEmpty">Chọn một máy bay từ danh sách để hiển thị chi tiết.</div>
+      <div id="aircraftDetailContent" class="detail-content hidden">
+        <div class="detail-grid">
+          <div><strong>Mã ICAO:</strong> <span id="detailIcao">-</span></div>
+          <div><strong>Thời gian cuối cùng xuất hiện:</strong> <span id="detailTime">-</span></div>
+          <div><strong>Callsign:</strong> <span id="detailCallsign">-</span></div>
+          <div><strong>Squawk:</strong> <span id="detailSquawk">-</span></div>
+          <div><strong>Độ cao cuối:</strong> <span id="detailAltitude">-</span></div>
+          <div><strong>Ước lượng sai số vị trí (m):</strong> <span id="detailPositionError">-</span></div>
+          <div><strong>Vĩ độ cuối:</strong> <span id="detailLatitude">-</span></div>
+          <div><strong>Kinh độ cuối:</strong> <span id="detailLongitude">-</span></div>
+          <div><strong>Số lượng điểm:</strong> <span id="detailPointCount">0</span></div>
+          <div><strong>Các trạm tham gia:</strong> <span id="detailStations">-</span></div>
+        </div>
+        <button id="openTrackButton">Xem quỹ đạo trên bản đồ</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="mapModal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle">Quỹ đạo máy bay</h3>
+        <button id="modalClose" class="modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-controls">
+          <label>Độ phân giải hiển thị điểm:
+            <input id="pointResolution" type="number" min="1" value="1" />
+          </label>
+          <button id="refreshMapButton">Cập nhật hiển thị</button>
+        </div>
+        <div id="mapCanvas"></div>
+        <div id="mapError" class="modal-error hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
